@@ -286,3 +286,19 @@
         if (window.track) window.track("quote_share", { via: via });
     });
 })();
+
+/* ---------- mobile menu ---------- */
+(function () {
+    var btn = document.getElementById("menuBtn"), nav = document.getElementById("navLinks");
+    if (!btn || !nav) return;
+    function set(open) {
+        nav.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "[close]" : "[menu]";
+    }
+    btn.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); } });
+    document.addEventListener("click", function (e) { if (nav.classList.contains("open") && !e.target.closest(".top")) set(false); });
+    window.matchMedia("(min-width: 761px)").addEventListener("change", function (m) { if (m.matches) set(false); });
+})();

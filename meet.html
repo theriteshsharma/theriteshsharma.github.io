@@ -39,12 +39,12 @@
       })();
     </script>
     
-    <script src="/static/js/track.js" data-provider="none"></script>
+    <script src="/static/js/track.js?v=3dd93355" data-provider="none"></script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/terminal.css">
+    <link rel="stylesheet" href="/static/css/terminal.css?v=55e62dcd">
     
     <script type="application/ld+json">
     {
@@ -68,10 +68,11 @@
 </head>
 <body>
 <a class="skip" href="#main">skip to content</a>
-<div class="page">
-    <header class="top">
+<header class="top">
+    <div class="top-inner">
         <div class="path"><a href="/"><span class="tilde">~</span>/ritesh</a><span class="sep">/</span>meet</div>
-        <nav aria-label="Main">
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">[menu]</button>
+        <nav aria-label="Main" id="navLinks">
             <a href="/#about">about</a>
             <a href="/#work">work</a>
             <a href="/#projects">projects</a>
@@ -86,7 +87,9 @@
             <a href="/static/Ritesh_Sharma_Resume.pdf" download>resume.pdf</a>
             <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light/dark theme"><span class="theme-icon-dark">[light]</span><span class="theme-icon-light">[dark]</span></button>
         </nav>
-    </header>
+    </div>
+</header>
+<div class="page">
 
     <main id="main">
     
@@ -141,7 +144,7 @@
         </div>
     </footer>
 </div>
-<script src="/static/js/site.js" defer></script>
-<script src="/static/js/shell.js" defer></script>
+<script src="/static/js/site.js?v=f939d13a" defer></script>
+<script src="/static/js/shell.js?v=6c26a18a" defer></script>
 </body>
 </html>

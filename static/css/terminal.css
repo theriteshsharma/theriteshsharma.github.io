@@ -979,3 +979,45 @@ svg.nf-logo { flex: none; color: var(--red); margin-top: 6px; }
 .nf-row { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 0 1ch; line-height: 1.6; }
 .nf-swatches { margin-top: 10px; }
 @media (max-width: 560px) { svg.nf-logo { display: none; } }
+
+/* ==========================================================================
+   Header v2: full-width bar outside the page column + mobile menu.
+   Replaces the earlier negative-margin / 100vw approach.
+   ========================================================================== */
+.top {
+    position: sticky; top: 0; z-index: 40;
+    margin: 0; padding: 0; display: block;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(12px) saturate(160%); -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border-bottom: 1px solid var(--line);
+}
+.top-inner {
+    max-width: 760px; margin: 0 auto; padding: 16px 20px 14px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px;
+}
+.page { padding-top: 44px; }
+.path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top nav { min-width: 0; flex-wrap: wrap; overflow: visible; mask-image: none; -webkit-mask-image: none; }
+.menu-btn { display: none; font: 14px var(--mono); color: var(--dim); background: none; border: 0; padding: 0; cursor: pointer; flex: none; }
+.menu-btn:hover, .menu-btn[aria-expanded="true"] { color: var(--bright); }
+body { overflow-x: clip; }
+@supports not (overflow: clip) { body { overflow-x: hidden; } }
+
+@media (max-width: 760px) {
+    .top-inner { flex-wrap: wrap; align-items: center; padding: 12px 16px; }
+    .path { flex: 1 1 0; }
+    .menu-btn { display: inline-block; }
+    .top nav {
+        display: none; flex-basis: calc(100% + 32px); max-width: none; flex-direction: column; align-items: stretch; gap: 0;
+        margin: 8px -16px -12px; padding: 4px 16px 10px; border-top: 1px solid var(--line);
+        background: var(--bg);
+    }
+    .top nav.open { display: flex; }
+    .top nav a, .top nav .theme-btn {
+        display: block; padding: 11px 0; margin: 0; border-radius: 0; font-size: 15px; text-align: left;
+        border-bottom: 1px dashed var(--line); white-space: nowrap;
+    }
+    .top nav > :last-child { border-bottom: 0; }
+    .top nav .nav-sep, .top nav .kbd-btn { display: none; }
+    .page { padding-top: 32px; }
+}
