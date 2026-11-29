@@ -1003,7 +1003,7 @@ svg.nf-logo { flex: none; color: var(--red); margin-top: 6px; }
 body { overflow-x: clip; }
 @supports not (overflow: clip) { body { overflow-x: hidden; } }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
     .top-inner { flex-wrap: wrap; align-items: center; padding: 12px 16px; }
     .path { flex: 1 1 0; }
     .menu-btn { display: inline-block; }
@@ -1021,3 +1021,88 @@ body { overflow-x: clip; }
     .top nav .nav-sep, .top nav .kbd-btn { display: none; }
     .page { padding-top: 32px; }
 }
+
+/* ==========================================================================
+   Cursor experiments (static/js/cursor.js)
+   ========================================================================== */
+.cur { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; will-change: transform; }
+
+/* block: terminal caret that morphs */
+html.cur-block, html.cur-block * { cursor: none !important; }
+.cur-block-el {
+    width: 10px; height: 18px; background: var(--red); border-radius: 1px; mix-blend-mode: normal;
+    transition: transform .07s linear, width .18s ease, height .18s ease, opacity .2s, border-radius .18s;
+}
+.cur-block-el.is-link { border-radius: 2px; transition: transform .16s cubic-bezier(.2,.8,.2,1), width .16s ease, height .16s ease; }
+.cur-block-el.is-text { background: var(--red); }
+.cur-block-el.idle { animation: blink 1.1s steps(1) infinite; }
+.cur-block-el.press { animation: cur-press .18s ease; }
+@keyframes cur-press { 50% { filter: brightness(1.6); } }
+
+/* ring: trailing circle around the native pointer */
+.cur-ring-el {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--bright) 55%, transparent);
+    transition: border-color .2s, background-color .2s, opacity .2s;
+}
+.cur-ring-el.is-link { border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, transparent); }
+.cur-ring-el.press { animation: ring-press .3s ease; }
+@keyframes ring-press { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 45%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+
+/* spotlight: grid + glow light up around the pointer (sits behind content) */
+.cur-spot {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--red) 13%, transparent), transparent 70%),
+        radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--blue) 8%, transparent), transparent 70%);
+}
+.cur-spot::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--bright) 14%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--bright) 14%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(200px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 75%);
+    mask-image: radial-gradient(200px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 75%);
+}
+@media (prefers-reduced-motion: reduce) { .cur-block-el, .cur-ring-el { transition: none; } }
+
+/* ==========================================================================
+   Visitor preferences (set from the shell: accent / text / motion)
+   ========================================================================== */
+/* accent: swap which of the three colours leads. --red is the "primary accent" token. */
+:root[data-accent="blue"] { --red: #7aa2ff; --select: rgba(122, 162, 255, .25); }
+:root[data-accent="green"] { --red: #7ee787; --select: rgba(126, 231, 135, .22); }
+:root[data-theme="light"][data-accent="blue"] { --red: #1d5cff; }
+:root[data-theme="light"][data-accent="green"] { --red: #1a7f37; }
+:root:not([data-theme="light"])[data-accent="green"] .act.primary, :root:not([data-theme="light"])[data-accent="green"] .author .mono-avatar { color: #0f0f0e; }
+
+/* text size */
+:root[data-text="small"] { font-size: 93.75%; }
+:root[data-text="small"] body { font-size: 14.5px; }
+:root[data-text="large"] { font-size: 112.5%; }
+:root[data-text="large"] body { font-size: 17px; }
+:root[data-text="large"] .sh { font-size: 16px; }
+
+/* motion off */
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+:root[data-motion="off"].js .reveal { opacity: 1; transform: none; }
+
+.sh-on { color: var(--bright); }
+
+/* header gets more room than the text column so the full nav fits on one line */
+.top-inner { max-width: 1040px; }
+@media (min-width: 901px) { .top nav { flex-wrap: nowrap; white-space: nowrap; } }
+
+/* accent also drives the background glow (left = accent, right = a second palette colour) */
+:root[data-accent="blue"]  { --glow-a: rgba(122, 162, 255, 0.18); --glow-b: rgba(126, 231, 135, 0.09); }
+:root[data-accent="green"] { --glow-a: rgba(126, 231, 135, 0.13); --glow-b: rgba(122, 162, 255, 0.13); }
+:root[data-theme="light"][data-accent="blue"]  { --glow-a: rgba(29, 92, 255, 0.10); --glow-b: rgba(26, 127, 55, 0.06); }
+:root[data-theme="light"][data-accent="green"] { --glow-a: rgba(26, 127, 55, 0.10); --glow-b: rgba(29, 92, 255, 0.07); }
+
+/* links that set their own colour need their own hover too, or the global
+   inverted hover paints bright-on-bright and the text disappears */
+.note-head h2 a:hover { color: var(--red); background: none; }
+.facts a:hover { color: var(--red); background: none; text-decoration-color: var(--red); }

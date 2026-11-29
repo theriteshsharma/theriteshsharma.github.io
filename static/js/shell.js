@@ -15,6 +15,20 @@
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function pad(s, n) { s = String(s); return s + Array(Math.max(1, n - s.length + 1)).join(" "); }
 
+    // ---------- visitor preferences (saved in localStorage "prefs") ----------
+    var PREFS = {
+        accent: { values: ["red", "blue", "green"], def: "red", attr: "data-accent" },
+        text: { values: ["small", "normal", "large"], def: "normal", attr: "data-text" },
+        motion: { values: ["on", "off"], def: "on", attr: "data-motion" }
+    };
+    function prefs() { try { return JSON.parse(localStorage.getItem("prefs") || "{}"); } catch (e) { return {}; } }
+    function savePrefs(p) { try { localStorage.setItem("prefs", JSON.stringify(p)); } catch (e) {} }
+    function applyPref(key, val) {
+        var spec = PREFS[key], h = document.documentElement;
+        if (val === spec.def) h.removeAttribute(spec.attr); else h.setAttribute(spec.attr, val);
+    }
+    function userName() { var u = prefs().user; return u ? String(u).slice(0, 16) : "ritesh"; }
+
     var DIRS = ["blog/", "notes/", "work/", "projects/", "links/"];
     var FILES = ["about.txt", "now.txt", "stack.txt", "work.txt", "projects.txt"];
 
@@ -79,7 +93,7 @@
     }
 
     Shell.prototype.renderPrompt = function () {
-        this.promptEl.innerHTML = '<span class="sh-user">ritesh@home<span class="sh-colon">:</span></span><span class="sh-cwd">' + esc(this.cwd) + "</span>$";
+        this.promptEl.innerHTML = '<span class="sh-user">' + esc(userName()) + '@home<span class="sh-colon">:</span></span><span class="sh-cwd">' + esc(this.cwd) + "</span>$";
     };
     Shell.prototype.print = function (html, cls) {
         var div = document.createElement("div");
@@ -89,7 +103,7 @@
         this.out.scrollTop = this.out.scrollHeight;
     };
     Shell.prototype.echo = function (cmd) {
-        this.print('<span class="sh-user">ritesh@home</span>:<span class="sh-cwd">' + esc(this.cwd) + "</span>$ " + esc(cmd), "sh-echo");
+        this.print('<span class="sh-user">' + esc(userName()) + '@home</span>:<span class="sh-cwd">' + esc(this.cwd) + "</span>$ " + esc(cmd), "sh-echo");
     };
     Shell.prototype.setGhost = function (full) {
         var v = this.input.value;
@@ -166,6 +180,9 @@
                 else if (c === "open") pool = allItems(d).map(function (i) { return i.slug; }).concat(Object.keys(d.shell.links || {}));
                 else if (c === "theme") pool = ["light", "dark"];
                 else if (c === "man") pool = ["ritesh"];
+                else if (c === "cursor") pool = ["block", "ring", "spotlight", "off"];
+                else if (PREFS[c]) pool = PREFS[c].values;
+                else if (c === "export") pool = ["USER="];
                 else pool = [];
             }
             var word = parts[parts.length - 1];
@@ -180,7 +197,7 @@
         });
     };
 
-    var ORDER = ["help", "whoami", "neofetch", "man", "ls", "cat", "cd", "grep", "open", "theme", "mail", "meet", "resume", "history", "clear", "date", "pwd", "echo", "exit"];
+    var ORDER = ["help", "whoami", "neofetch", "man", "ls", "cat", "cd", "settings", "cursor", "accent", "text", "motion", "export", "reset", "grep", "open", "theme", "mail", "meet", "resume", "history", "clear", "date", "pwd", "echo", "exit"];
     function argPool(cmd) {
         var slugs = DATA ? allItems(DATA).map(function (i) { return i.slug; }) : [];
         if (cmd === "ls") return ["blog/", "notes/", "work/", "projects/", "links/"];
@@ -189,6 +206,9 @@
         if (cmd === "open") return slugs.concat(DATA ? Object.keys(DATA.shell.links || {}) : ["github", "linkedin", "resume"]);
         if (cmd === "theme") return ["light", "dark"];
         if (cmd === "man") return ["ritesh"];
+        if (cmd === "cursor") return ["block", "ring", "spotlight", "off"];
+        if (PREFS[cmd]) return PREFS[cmd].values;
+        if (cmd === "export") return ["USER="];
         if (cmd === "grep") return ["latency", "postgres", "python", "go", "database", "performance", "concurrency"];
         return [];
     }
@@ -218,6 +238,19 @@
         return items.filter(function (i) { return i.slug.indexOf(slugQ) === 0; })[0] ||
             items.filter(function (i) { return i.title.toLowerCase().split(/[^a-z0-9+]+/).some(function (w) { return w.indexOf(q) === 0; }); })[0] ||
             items.filter(function (i) { return i.title.toLowerCase().indexOf(q) !== -1; })[0];
+    }
+
+    function setPref(shell, key, val) {
+        var spec = PREFS[key];
+        val = (val || "").toLowerCase();
+        if (!val) { shell.print(key + ": " + (prefs()[key] || spec.def) + '  <span class="sh-dim">(options: ' + spec.values.join(", ") + ")</span>"); return; }
+        if (spec.values.indexOf(val) === -1) { shell.print(key + ": unknown value '" + esc(val) + "'. try: " + spec.values.join(", "), "sh-err"); return; }
+        var p = prefs();
+        if (val === spec.def) delete p[key]; else p[key] = val;
+        savePrefs(p);
+        applyPref(key, val);
+        shell.print('<span class="sh-dim">' + key + " set to " + val + ". type </span><a href=\"#\" data-run=\"settings\">settings</a><span class=\"sh-dim\"> to see everything.</span>");
+        if (window.track) window.track("customize", { setting: key + ":" + val });
     }
 
     function allItems(d) {
@@ -286,6 +319,12 @@
                 ["open <n|name>", "open an item from the last list, or github, resume..."],
                 ["cd <dir>", "go to a page: cd blog, cd notes, cd ~"],
                 ["theme", "toggle light/dark (or: theme light)"],
+                ["settings", "customize the site: theme, accent, cursor, text, motion"],
+                ["cursor <mode>", "block, ring, spotlight or off"],
+                ["accent <c>", "red, blue or green"],
+                ["text <size>", "small, normal or large"],
+                ["motion on|off", "turn animations off"],
+                ["export USER=x", "make the prompt yours"],
                 ["mail · meet", "get in touch"],
                 ["history · clear", "the usual"]
             ], 16);
@@ -413,6 +452,61 @@
             if (dir === "resume" || dir === "resume.pdf") return COMMANDS.resume.call(this, [], d);
             this.print("cd: " + esc(args[0]) + ": no such directory", "sh-err");
         },
+        settings: function () {
+            var p = prefs(), cur = window.getCursorMode ? window.getCursorMode().mode : "off";
+            var theme = document.documentElement.getAttribute("data-theme") || "dark";
+            var opt = function (cmd, vals, now) {
+                return vals.map(function (v) {
+                    return v === now ? '<span class="sh-on">[' + v + "]</span>" : '<a href="#" data-run="' + cmd + " " + v + '">' + v + "</a>";
+                }).join(" ");
+            };
+            var rows = [
+                ["theme", opt("theme", ["dark", "light"], theme)],
+                ["accent", opt("accent", PREFS.accent.values, p.accent || "red")],
+                ["cursor", opt("cursor", ["block", "ring", "spotlight", "off"], cur)],
+                ["text", opt("text", PREFS.text.values, p.text || "normal")],
+                ["motion", opt("motion", PREFS.motion.values, p.motion || "on")],
+                ["user", esc(userName()) + ' <span class="sh-dim">(export USER=yourname)</span>']
+            ];
+            this.print(rows.map(function (r) { return '<span class="sh-key">' + pad(r[0], 8) + "</span>" + r[1]; }).join("<br>"));
+            this.print('<span class="sh-dim">click an option, or type it. </span><a href="#" data-run="reset">reset</a><span class="sh-dim"> restores defaults. saved in this browser only.</span>');
+        },
+        accent: function (args) { setPref(this, "accent", args[0]); },
+        text: function (args) { setPref(this, "text", args[0]); },
+        motion: function (args) { setPref(this, "motion", args[0]); },
+        export: function (args) {
+            var m = (args.join(" ").match(/^USER=["']?([^"']*)["']?$/i) || [])[1];
+            if (m === undefined) { this.print("usage: export USER=yourname", "sh-dim"); return; }
+            var name = m.toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 16);
+            var p = prefs();
+            if (name) p.user = name; else delete p.user;
+            savePrefs(p);
+            this.renderPrompt();
+            this.print(name ? "hi " + esc(name) + ". the prompt is yours now." : "USER cleared.", "sh-dim");
+            if (window.track) window.track("customize", { setting: "user" });
+        },
+        reset: function () {
+            savePrefs({});
+            Object.keys(PREFS).forEach(function (k) { applyPref(k, PREFS[k].def); });
+            try { localStorage.removeItem("cursor"); } catch (e) {}
+            if (window.setCursorMode) window.setCursorMode((document.querySelector("script[data-default]") || {}).getAttribute ? document.querySelector("script[data-default]").getAttribute("data-default") : "off", false);
+            this.renderPrompt();
+            this.print("settings reset to defaults. theme left as is (theme dark|light).", "sh-dim");
+        },
+        cursor: function (args) {
+            var info = window.getCursorMode ? window.getCursorMode() : null;
+            if (!info) { this.print("cursor experiments aren't loaded on this page.", "sh-err"); return; }
+            var m = (args[0] || "").toLowerCase();
+            if (!m) {
+                this.print("cursor: " + info.mode + '  <span class="sh-dim">(options: </span>' +
+                    info.modes.map(function (x) { return '<a href="#" data-run="cursor ' + x + '">' + x + "</a>"; }).join(" ") +
+                    '<span class="sh-dim">)</span>');
+                if (!info.supported) this.print("custom cursors only run with a mouse or trackpad.", "sh-dim");
+                return;
+            }
+            if (!window.setCursorMode(m, true)) { this.print("cursor: unknown mode '" + esc(m) + "'. try: " + info.modes.join(", "), "sh-err"); return; }
+            this.print('<span class="sh-dim">cursor set to ' + esc(m) + (info.supported ? "" : " (needs a mouse to show)") + "</span>");
+        },
         theme: function (args) {
             var root = document.documentElement;
             var next = args[0] === "light" || args[0] === "dark" ? args[0] : (root.getAttribute("data-theme") === "light" ? "dark" : "light");
@@ -426,13 +520,13 @@
         history: function () { this.print(this.history.map(function (h, i) { return '<span class="sh-dim">' + pad(i + 1, 4) + "</span>" + esc(h); }).join("<br>")); },
         clear: function () { this.out.innerHTML = ""; },
         date: function () { this.print(esc(new Date().toString())); },
-        echo: function (args) { this.print(esc(args.join(" "))); },
+        echo: function (args) { this.print(esc(args.join(" ").replace(/\$USER|\$\{USER\}/g, userName()))); },
         pwd: function () { this.print(esc(this.cwd.replace("~", "/home/ritesh"))); },
         sudo: function () { this.print("ritesh is not in the sudoers file. this incident will be reported. 🙂", "sh-err"); },
         rm: function () { this.print("nice try.", "sh-err"); },
         exit: function () { if (this.onExit) this.onExit(); else this.print("logout... just kidding, you're home.", "sh-dim"); }
     };
-    var ALIASES = { "?": "help", fetch: "neofetch", dir: "ls", ll: "ls", search: "grep", find: "grep", cls: "clear", contact: "mail", logout: "exit", quit: "exit" };
+    var ALIASES = { "?": "help", fetch: "neofetch", config: "settings", prefs: "settings", customize: "settings", font: "text", color: "accent", colour: "accent", dir: "ls", ll: "ls", search: "grep", find: "grep", cls: "clear", contact: "mail", logout: "exit", quit: "exit" };
 
     // ---------- inline shell (homepage) ----------
     var inline = document.getElementById("shell-inline");
@@ -440,7 +534,7 @@
         new Shell(inline, {
             boot: "neofetch",
             welcome: '<span class="sh-dim">this is a real (tiny) shell. type </span><a href="#" data-run="help">help</a><span class="sh-dim">, or tap a suggestion below.</span>',
-            chips: ["help", "man ritesh", "ls blog", "cat stack.txt", "grep postgres", "theme"]
+            chips: ["help", "settings", "man ritesh", "ls blog", "cursor ring", "accent blue"]
         });
     }
 

@@ -38,6 +38,12 @@
         try { t = localStorage.getItem("theme"); } catch (e) {}
         if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", t);
+        try {
+          var p = JSON.parse(localStorage.getItem("prefs") || "{}"), h = document.documentElement;
+          if (p.accent) h.setAttribute("data-accent", p.accent);
+          if (p.text) h.setAttribute("data-text", p.text);
+          if (p.motion === "off") h.setAttribute("data-motion", "off");
+        } catch (e) {}
         document.documentElement.classList.add("js");
       })();
     </script>
@@ -47,7 +53,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/css/terminal.css?v=55e62dcd">
+    <link rel="stylesheet" href="/static/css/terminal.css?v=18be2709">
     
 <script>
       window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
@@ -397,7 +403,8 @@
         </div>
     </footer>
 </div>
-<script src="/static/js/site.js?v=f939d13a" defer></script>
-<script src="/static/js/shell.js?v=6c26a18a" defer></script>
+<script src="/static/js/site.js?v=c5a0134b" defer></script>
+<script src="/static/js/shell.js?v=07910b69" defer></script>
+<script src="/static/js/cursor.js?v=6af2190a" data-default="ring"></script>
 </body>
 </html>

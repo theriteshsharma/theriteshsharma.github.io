@@ -73,7 +73,7 @@
     });
 
     // Terminal theme: type out `$ command` lines as they scroll into view
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reduce = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || document.documentElement.getAttribute("data-motion") === "off";
     var cmds = Array.prototype.filter.call(document.querySelectorAll(".cmd"), function (c) { return c.textContent.trim(); });
     if (cmds.length && !reduce && "IntersectionObserver" in window) {
         var type = function (el) {
@@ -300,5 +300,5 @@
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); } });
     document.addEventListener("click", function (e) { if (nav.classList.contains("open") && !e.target.closest(".top")) set(false); });
-    window.matchMedia("(min-width: 761px)").addEventListener("change", function (m) { if (m.matches) set(false); });
+    window.matchMedia("(min-width: 901px)").addEventListener("change", function (m) { if (m.matches) set(false); });
 })();
