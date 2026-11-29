@@ -5,16 +5,16 @@
     <link>https://riteshsharma.me</link>
     <description>Latest blogs content</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 18 Dec 2025 14:33:26 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 10:53:40 +0000</lastBuildDate>
     <atom:link href="https://riteshsharma.me/blogs/feed.xml" rel="self" type="application/rss+xml" />
     
     
     <item>
         <title>The Memory Tax of Concurrency: Goroutines vs Python asyncio</title>
-        <link>https://riteshsharma.me/blog/memory-tax-concurrency-goroutines-python.html</link>
+        <link>https://riteshsharma.me/blogs/memory-tax-concurrency-goroutines-python?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=blogs</link>
         <description>A deep-dive benchmark comparing the memory overhead of handling 10,000 concurrent tasks in Go and Python, revealing why Go's goroutines use 8-10x less memory than Python's asyncio.</description>
         <pubDate>Thu, 18 Dec 2025 00:00:00 +0000</pubDate>
-        <guid>https://riteshsharma.me/blog/memory-tax-concurrency-goroutines-python.html</guid>
+        <guid>https://riteshsharma.me/blogs/memory-tax-concurrency-goroutines-python</guid>
         
         <category>Concurrency</category>
         
@@ -28,10 +28,10 @@
     
     <item>
         <title>The Hidden Cost of Speed: Mastering Latency in the Request Lifecycle</title>
-        <link>https://riteshsharma.me/blog/understanding-latency-request-lifecycle.html</link>
+        <link>https://riteshsharma.me/blogs/understanding-latency-request-lifecycle?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=blogs</link>
         <description>Breaking down the time cost of every step in a request's journey, from CPU cache to global networks, and why network optimization matters $10^6$ times more than CPU optimization.</description>
         <pubDate>Tue, 25 Nov 2025 00:00:00 +0000</pubDate>
-        <guid>https://riteshsharma.me/blog/understanding-latency-request-lifecycle.html</guid>
+        <guid>https://riteshsharma.me/blogs/understanding-latency-request-lifecycle</guid>
         
         <category>Performance</category>
         
@@ -39,10 +39,10 @@
     
     <item>
         <title>Optimizing the Data Core - Strategic Indexing of Variable-Length Character Fields</title>
-        <link>https://riteshsharma.me/blog/strategic-indexing-varchar-fields.html</link>
+        <link>https://riteshsharma.me/blogs/strategic-indexing-varchar-fields?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=blogs</link>
         <description>Advanced techniques for indexing VARCHAR and TEXT fields in high-performance database systems, focusing on healthcare and finance applications where efficiency is critical.</description>
         <pubDate>Sat, 15 Nov 2025 00:00:00 +0000</pubDate>
-        <guid>https://riteshsharma.me/blog/strategic-indexing-varchar-fields.html</guid>
+        <guid>https://riteshsharma.me/blogs/strategic-indexing-varchar-fields</guid>
         
         <category>Database</category>
         
@@ -50,10 +50,10 @@
     
     <item>
         <title>Optimizing the Data Core - A Deep Dive into PostgreSQL Index Types for Elite Performance</title>
-        <link>https://riteshsharma.me/blog/postgresql-index-types-performance.html</link>
+        <link>https://riteshsharma.me/blogs/postgresql-index-types-performance?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=blogs</link>
         <description>A comprehensive guide to PostgreSQL's index types, their mechanics, and strategic deployment for high-performance database applications in healthcare and finance.</description>
         <pubDate>Mon, 10 Nov 2025 00:00:00 +0000</pubDate>
-        <guid>https://riteshsharma.me/blog/postgresql-index-types-performance.html</guid>
+        <guid>https://riteshsharma.me/blogs/postgresql-index-types-performance</guid>
         
         <category>Database</category>
         

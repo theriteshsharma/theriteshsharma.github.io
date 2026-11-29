@@ -1,43 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ritesh Sharma - SDE II | Backend & AI Systems Engineer</title>
-    <meta name="description" content="Ritesh Sharma - Software Development Engineer II specializing in Python, Django, FastAPI, Node.js, and scalable backend systems. Expert in performance optimization and AI-driven solutions.">
+    <title>Ritesh Sharma · Forward Deployed Engineer, Voice AI</title>
+    <meta name="description" content="Ritesh Sharma, senior forward deployed engineer at Gnani.ai. Builds voice AI agents on LLMs, ASR and TTS, and writes about Python backend performance.">
     
-    
-    
-    <meta property="og:title" content="Ritesh Sharma - SDE II | Backend & AI Systems Engineer">
-    <meta property="og:description" content="Ritesh Sharma - Software Development Engineer II specializing in Python, Django, FastAPI, Node.js, and scalable backend systems. Expert in performance optimization and AI-driven solutions.">
+    <meta name="author" content="Ritesh Sharma">
+    <meta name="theme-color" content="#0f0f0e">
+    <meta property="og:title" content="Ritesh Sharma · Forward Deployed Engineer, Voice AI">
+    <meta property="og:description" content="Ritesh Sharma, senior forward deployed engineer at Gnani.ai. Builds voice AI agents on LLMs, ASR and TTS, and writes about Python backend performance.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://riteshsharma.me">
-    <meta property="og:image" content="https://riteshsharma.me/static/og-image.jpg">
+    <meta property="og:url" content="https://riteshsharma.me/">
+    <meta property="og:site_name" content="Ritesh Sharma">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://riteshsharma.me/static/og/default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ritesh Sharma · Forward Deployed Engineer, Voice AI">
+    
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ritesh Sharma - SDE II | Backend & AI Systems Engineer">
-    <meta name="twitter:description" content="Ritesh Sharma - Software Development Engineer II specializing in Python, Django, FastAPI, Node.js, and scalable backend systems. Expert in performance optimization and AI-driven solutions.">
-    <meta name="twitter:image" content="https://riteshsharma.me/static/og-image.jpg">
-    <link rel="canonical" href="https://riteshsharma.me">
-    <link rel="icon" href="https://placehold.co/16x16/FF6767/ffffff?text=RS">
-    <link rel="stylesheet" href="/static/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <meta name="twitter:title" content="Ritesh Sharma · Forward Deployed Engineer, Voice AI">
+    <meta name="twitter:description" content="Ritesh Sharma, senior forward deployed engineer at Gnani.ai. Builds voice AI agents on LLMs, ASR and TTS, and writes about Python backend performance.">
+    <meta name="twitter:image" content="https://riteshsharma.me/static/og/default.png">
+    <link rel="canonical" href="https://riteshsharma.me/">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+    
+    <link rel="alternate" type="application/rss+xml" title="Ritesh Sharma — Blogs" href="/blogs/feed.xml">
+    
     <script>
-      window.MathJax = {
-        tex: {
-          inlineMath: [['\\(', '\\)']],
-          displayMath: [['\\[', '\\]']]
-        }
-      };
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.classList.add("js");
+      })();
     </script>
+    
+    <script src="/static/js/track.js" data-provider="none"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/terminal.css">
+    
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ritesh Sharma",
-        "jobTitle": "Software Development Engineer II",
-        "description": "Backend Engineer specializing in Python, Django, FastAPI, and scalable system architecture",
+        "jobTitle": "Senior Forward Deployed Engineer",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Gnani.ai"
+        },
+        "description": "Forward Deployed Engineer building voice AI agents and automations; backend engineer specializing in Python, Django, FastAPI and scalable system architecture",
         "url": "https://riteshsharma.me",
         "sameAs": [
             "https://linkedin.com/in/theriteshsharma",
@@ -45,263 +64,270 @@
         ]
     }
     </script>
+    
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Ritesh Sharma",
+        "url": "https://riteshsharma.me/",
+        "description": "Ritesh Sharma, senior forward deployed engineer at Gnani.ai. Builds voice AI agents on LLMs, ASR and TTS, and writes about Python backend performance.",
+        "inLanguage": "en"
+    }
+    </script>
+
 </head>
 <body>
-    <header class="navbar">
-    <div class="container nav-content">
-        <a href="/#hero" class="brand">Ritesh</a>
-        <nav class="nav-links" id="navLinks">
-            <a href="/index.html#about">About</a>
-            <a href="index.html#skills">Skills & Exp.</a>
-            <a href="index.html#projects">Projects</a>
+<a class="skip" href="#main">skip to content</a>
+<div class="page">
+    <header class="top">
+        <div class="path"><a href="/"><span class="tilde">~</span>/ritesh</a></div>
+        <nav aria-label="Main">
+            <a href="/#about">about</a>
+            <a href="/#work">work</a>
+            <a href="/#projects">projects</a>
             
-            <a href="/blogs/">Blog</a>
+            <a href="/blogs/">blog</a>
             
-            <a href="/notes/">Notes</a>
+            <a href="/notes/">notes</a>
             
-            <a href="index.html#contact">Contact</a>
-            <a href="https://meet.google.com/fuf-rxbj-dws" target="_blank" class="btn btn-nav">Meet Me</a>
-            <a href="/static/Ritesh_Sharma_Resume.pdf" download class="btn btn-nav">Resume</a>
+            <a href="/meet">meet</a>
+            <span class="nav-sep" aria-hidden="true">|</span>
+            <button class="theme-btn kbd-btn" type="button" data-open-shell aria-label="Open command shell (shortcut: / or Cmd+K)">⌘K</button>
+            <a href="/static/Ritesh_Sharma_Resume.pdf" download>resume.pdf</a>
+            <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light/dark theme"><span class="theme-icon-dark">[light]</span><span class="theme-icon-light">[dark]</span></button>
         </nav>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
-            ☰
-        </button>
+    </header>
+
+    <main id="main">
+    
+
+<section class="hero">
+    <div class="status"><span class="pulse"></span> building voice agents @ gnani.ai</div>
+    <h1 class="name">ritesh sharma<span class="caret"></span></h1>
+    <p class="hero-lead">i build <strong>voice ai agents</strong> that enterprises put in front of real customers, and the <strong>python backends</strong> that keep them fast. forward deployed engineer by day, writer about latency and databases by night.</p>
+    <dl class="facts">
+        <div><dt>now</dt><dd>sr. forward deployed engineer · <a href="https://gnani.ai" target="_blank" rel="noopener">gnani.ai</a></dd></div>
+        <div><dt>before</dt><dd>sde ii · auriga it, backend · partypal, frontend · scrol.ai</dd></div>
+        <div><dt>focus</dt><dd>voice agents · llms &amp; slms · asr/tts · django performance</dd></div>
+        <div><dt>based</dt><dd>rajasthan, india</dd></div>
+    </dl>
+    <div class="actions">
+        <a class="act primary" href="#about">read my story ↓</a>
+        <a class="act" href="/blogs/">blog</a>
+        <a class="act" href="/static/Ritesh_Sharma_Resume.pdf" download>resume.pdf</a>
+        <a class="act" href="#contact">say hi</a>
     </div>
-</header>
-    
-    
+    <p class="hint">psst: press <kbd>/</kbd> or <kbd>⌘K</kbd> anywhere to open a shell, or <kbd>g</kbd> <kbd>b</kbd> to jump to the blog.</p>
+</section>
 
-    <main class="container main-content">
+<section class="sec" id="about">
+<header class="sec-head"><span class="sec-num">01</span><h2>about</h2><span class="sec-rule"></span></header>
+<div class="window reveal">
+<div class="window-bar"><i></i><i></i><i></i><span>ritesh@home: ~</span></div>
+<div class="window-body">
+<section class="block" id="about-txt">
+    <div class="cmd" data-cmd="cat about.txt">cat about.txt</div>
+    <div class="out">
+        <p>hi, i'm <span class="hl">ritesh sharma</span>, a senior forward deployed engineer at <a href="https://gnani.ai" target="_blank" rel="noopener">gnani.ai</a>. i sit between customers and our ai stack: i work out what a business actually needs, then build voice agents and automations on gnani's in-house llms, slms, asr and tts, plus the agentic tooling that helps our teams ship them faster.</p>
+        <p>i got here sideways. during my b.tech in computer science at skit, jaipur, i was the one running webinars on web development, iot and django admin, hanging out in a ui/ux community (designkul), and helping grow our student community from 50 to 400+ people. teaching and design both stuck with me.</p>
+        <p>my first job, in 2022, was on the frontend at <span class="hl">scrol.ai</span>: a react pwa for chatting with your documents, streaming generative output over server-sent events. it was my first taste of putting ai in front of real users. then i crossed over to the backend at <span class="hl">partypal</span>, building 147+ endpoints for a social and booking app with 1000+ users.</p>
+        <p>from 2023 to 2025 i was an sde ii at <span class="hl">auriga it</span>, where i fell for performance work: cutting pdf generation time by 90% and database load by 40%+ in a django monolith, wiring up shopify, whatsapp and erp integrations, and running python learning sessions for the team. most of what i <a href="/blogs/">write about</a> comes from that stretch.</p>
+        <p>in 2026 i joined gnani.ai, which ties it all together: talking to customers, building ai that talks back, and still caring about every millisecond.</p>
+    </div>
+</section>
 
-        <!-- 1. Hero Section -->
-        <section id="hero" class="hero-section">
-            <div class="hero-content">
-                <p class="pre-title">Hello, I'm Ritesh Sharma</p>
-                <h1 class="main-title">
-                    SDE II & AI Systems Engineer
-                </h1>
-                <p class="description">
-                    Experienced Backend Engineer specializing in <b>Python (Django/FastAPI)</b> and <b>Node.js</b>, with expertise in <b>performance optimization</b>, <b>API integrations</b>, and <b>scalable system architecture</b>. Proven track record of achieving 90% performance improvements and building robust applications.
-                </p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">
-                        View Projects
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        Get In Touch
-                    </a>
-                </div>
-            </div>
-        </section>
+<section class="block" id="now">
+    <div class="cmd" data-cmd="cat now.txt">cat now.txt</div>
+    <dl class="kv out">
+        <dt>work</dt><dd>sr. forward deployed engineer @ gnani.ai</dd>
+        <dt>building</dt><dd>voice agents, automated flows, and agentic tooling that lets teams ship agents faster</dd>
+        <dt>thinking</dt><dd>what makes a voice agent feel natural, and analyzing real conversations to get there</dd>
+        <dt>writing</dt><dd>performance, databases and the cost of a millisecond</dd>
+    </dl>
+</section>
+</div>
+</div>
+</section>
 
-        <!-- 2. About Me Section -->
-        <section id="about" class="section about-section">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-grid">
-                <div class="text-content">
-                    <p>
-                        As a <b>Software Development Engineer II</b> at Auriga IT, I specialize in revitalizing monolithic architectures and building scalable backend systems. I've achieved a <b>90% reduction in PDF generation time</b> and over <b>40% reduction in database load</b> through meticulous optimization.
-                    </p>
-                    <p>
-                        My expertise spans <b>Python (Django, FastAPI, Flask)</b>, <b>Node.js</b>, and <b>React/Next.js</b> for full-stack development. I focus on <b>Test-Driven Development (TDD)</b> using Pytest, implementing robust CI/CD pipelines, and designing REST APIs for critical third-party integrations including Shopify, WhatsApp API, and various ERPs.
-                    </p>
-                    <p>
-                        I'm passionate about <b>performance optimization</b>, <b>AI-driven solutions</b>, and <b>scalable system architecture</b>. My recent work includes building AI-powered programmatic SEO platforms and implementing advanced features like multi-factor authentication, real-time notifications, and personalized recommendation systems.
-                    </p>
-                </div>
-                <div class="visual-placeholder">
-                    <i class="fas fa-microchip"></i>
-                </div>
-            </div>
-        </section>
 
-        <!-- 3. Skills & Experience Section -->
-        <section id="skills" class="section skills-section">
-            <h2 class="section-title">Skills & Expertise</h2>
+<section class="block sec reveal" id="shell">
+    <header class="sec-head"><span class="sec-num">02</span><h2>try the shell</h2><span class="sec-rule"></span><a class="sec-more" href="#" data-open-shell>open anywhere: / or ⌘K</a></header>
+    <div class="cmd" data-cmd="help">./shell <span class="arg"># it's real. type help</span></div>
+    <div class="window sh-inline-win">
+        <div class="window-bar"><i></i><i></i><i></i><span>ritesh@home: ~</span></div>
+        <div id="shell-inline"></div>
+        <noscript><p class="dim" style="padding:12px 16px">the shell needs javascript. everything it can do is also on this page.</p></noscript>
+    </div>
+</section>
 
-            <div class="skills-grid">
-                <!-- Skill Card 1: Backend Development -->
-                <div class="skill-card">
-                    <i class="fas fa-server icon-highlight"></i>
-                    <h3>Backend Development</h3>
-                    <p>Python (Django, DRF, Flask, FastAPI), Node.js, Java, REST APIs, Server-Sent Events (SSE), Webhooks.</p>
-                </div>
-                <!-- Skill Card 2: Frontend & Full-Stack -->
-                <div class="skill-card">
-                    <i class="fas fa-code icon-highlight"></i>
-                    <h3>Frontend & Full-Stack</h3>
-                    <p>React (Next.js, SSR/SSG), JavaScript/TypeScript, HTML/CSS, Progressive Web Apps (PWA).</p>
-                </div>
-                <!-- Skill Card 3: Cloud & DevOps -->
-                <div class="skill-card">
-                    <i class="fas fa-cloud icon-highlight"></i>
-                    <h3>Cloud & DevOps</h3>
-                    <p>AWS (S3), Docker, Kubernetes, Firebase, Terraform, CI/CD, GitOps, Redis, Celery, Kafka.</p>
-                </div>
-                <!-- Skill Card 4: Databases & Tools -->
-                <div class="skill-card">
-                    <i class="fas fa-database icon-highlight"></i>
-                    <h3>Databases & Testing</h3>
-                    <p>PostgreSQL, MariaDB, MongoDB, Sequelize ORM, Pytest (TDD), Django Debug Toolbar.</p>
-                </div>
-            </div>
+<section class="block sec reveal" id="writing">
+    <header class="sec-head"><span class="sec-num">03</span><h2>writing</h2><span class="sec-rule"></span><a class="sec-more" href="/blogs/">all posts →</a></header>
+    <div>
+        <div class="cmd" data-cmd="ls blog">ls -lt writing/ <span class="arg">| head -5</span></div>
+    </div>
+    <ul class="ls out">
+        
+        <li><span class="date">2025-12-18</span><a href="/blogs/memory-tax-concurrency-goroutines-python">The Memory Tax of Concurrency: Goroutines vs Python asyncio</a><span class="meta">4m</span></li>
+        
+        <li><span class="date">2025-11-25</span><a href="/blogs/understanding-latency-request-lifecycle">The Hidden Cost of Speed: Mastering Latency in the Request Lifecycle</a><span class="meta">6m</span></li>
+        
+        <li><span class="date">2025-11-15</span><a href="/blogs/strategic-indexing-varchar-fields">Optimizing the Data Core - Strategic Indexing of Variable-Length Character Fields</a><span class="meta">5m</span></li>
+        
+        <li><span class="date">2025-11-10</span><a href="/blogs/postgresql-index-types-performance">Optimizing the Data Core - A Deep Dive into PostgreSQL Index Types for Elite Performance</a><span class="meta">6m</span></li>
+        
+    </ul>
+</section>
 
-            <!-- Mock Experience Timeline -->
-            <h3 class="timeline-heading">Professional Experience</h3>
-            <div class="timeline">
-                <!-- Experience Item 1 -->
-                <div class="timeline-item timeline-right">
-                    <div class="timeline-content">
-                        <span class="timeline-date">July 2023 - Present</span>
-                        <h4>Software Development Engineer II (SDE 2)</h4>
-                        <p class="company">Auriga IT</p>
-                        <ul>
-                            <li>Achieved 90% reduction in PDF generation time and 40% reduction in DB load via optimization.</li>
-                            <li>Designed REST APIs for Shopify, WhatsApp API, and ERP integrations.</li>
-                            <li>Implemented Celery/Redis for async task queuing and TDD using Pytest.</li>
-                            <li>Led L&D initiatives including bounty programs and Python knowledge-sharing sessions.</li>
-                        </ul>
-                    </div>
-                </div>
 
-                <!-- Experience Item 2 -->
-                <div class="timeline-item timeline-left">
-                    <div class="timeline-content">
-                        <span class="timeline-date">April 2023 - July 2023</span>
-                        <h4>Backend Engineer</h4>
-                        <p class="company">PartyPal</p>
-                        <ul>
-                            <li>Developed scalable backend (147+ endpoints, 61 schemas) supporting 1000+ users.</li>
-                            <li>Implemented MFA (Firebase), push notifications, Spotify/Instagram integrations.</li>
-                            <li>Built payment processing, RBAC, and personalized recommendation system.</li>
-                        </ul>
-                    </div>
-                </div>
 
-                <!-- Experience Item 3 -->
-                <div class="timeline-item timeline-right">
-                    <div class="timeline-content">
-                        <span class="timeline-date">Sept 2022 - Jan 2023</span>
-                        <h4>Front-End Engineer</h4>
-                        <p class="company">Scrol.ai</p>
-                        <ul>
-                            <li>Developed React PWA for AI-driven document chat and knowledge base creation.</li>
-                            <li>Implemented Server-Sent Events (SSE) for generative data handling.</li>
-                            <li>Added bulk file upload functionality and optimized user experience.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="block sec reveal" id="recent-notes">
+    <header class="sec-head"><span class="sec-num">04</span><h2>notes</h2><span class="sec-rule"></span><a class="sec-more" href="/notes/">all notes →</a></header>
+    <div>
+        <div class="cmd" data-cmd="ls notes">tail -3 notes.log</div>
+    </div>
+    <ul class="ls out">
+        
+        <li><span class="date">2025-12-01</span><a href="/notes/#2025-12-01-life-updates-december-2024">Life Updates - December 2024</a><span class="meta"></span></li>
+        
+        <li><span class="date">2025-11-28</span><a href="/notes/#2025-11-28-random-dev-thoughts">Random Dev Thoughts</a><span class="meta"></span></li>
+        
+    </ul>
+</section>
 
-        <!-- 4. Projects Section -->
-        <section id="projects" class="section projects-section">
-            <h2 class="section-title">Key Projects</h2>
 
-            <div class="projects-grid">
+<section class="block sec work reveal" id="work">
+    <header class="sec-head"><span class="sec-num">05</span><h2>work</h2><span class="sec-rule"></span></header>
+    <div class="cmd" data-cmd="ls work">ls work/ <span class="arg"># click to expand</span></div>
+    <div class="out">
+        <details open>
+            <summary><span class="co">gnani.ai</span><span class="yrs">2026–now</span><span class="role">sr. forward deployed engineer</span></summary>
+            <ul class="detail">
+                <li>work with enterprise clients to understand their business problems and deliver ai solutions, mostly voice agents and workflow automation</li>
+                <li>build and deploy voice agents and conversational flows on in-house llms, slms, asr and tts</li>
+                <li>analyze customer interactions to surface insights and improve agent behavior</li>
+                <li>build agentic systems and internal tooling so teams across the company can ship agents and flows faster</li>
+            </ul>
+        </details>
+        <details>
+            <summary><span class="co">auriga-it</span><span class="yrs">2023–2025</span><span class="role">software development engineer ii</span></summary>
+            <ul class="detail">
+                <li>cut pdf generation time by 90% and database load by 40%+ in a django monolith through query and transaction work</li>
+                <li>built rest apis for shopify, whatsapp and erp integrations</li>
+                <li>introduced celery/redis task queues and a pytest-based tdd setup</li>
+                <li>ran internal l&amp;d: a bounty program and python knowledge-sharing sessions</li>
+            </ul>
+        </details>
+        <details>
+            <summary><span class="co">partypal</span><span class="yrs">2023</span><span class="role">backend engineer</span></summary>
+            <ul class="detail">
+                <li>built a backend of 147+ endpoints and 61 schemas for a social/booking platform with 1000+ users</li>
+                <li>mfa (firebase), push notifications, spotify/instagram integrations, payments, rbac and recommendations</li>
+            </ul>
+        </details>
+        <details>
+            <summary><span class="co">scrol.ai</span><span class="yrs">2022–2023</span><span class="role">front-end engineer</span></summary>
+            <ul class="detail">
+                <li>built a react pwa for ai-driven document chat and knowledge bases</li>
+                <li>server-sent events for streaming generative output, bulk file uploads</li>
+            </ul>
+        </details>
+    </div>
+</section>
 
-                <!-- Project Card 1: AI-Driven Programmatic SEO Platform -->
-                <div class="project-card">
-                    <h3 class="project-title">AI-Driven Programmatic SEO Platform</h3>
-                    <p class="project-stack">
-                        <strong>Stack:</strong> Django, Next.js (SSR), AI Content Generation, PostgreSQL.
-                    </p>
-                    <p class="project-description">
-                        Developed an AI-powered programmatic content generation pipeline achieving 100+ daily active users. Engineered high-speed, SEO-optimized platform with Next.js SSR and Django backend. Built robust multilingual translation system for global accessibility.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://github.com/theriteshsharma" class="project-link">
-                            <i class="fab fa-github"></i> Source Code
-                        </a>
-                        <a href="#" class="project-link">
-                            <i class="fas fa-link"></i> Live Demo
-                        </a>
-                    </div>
-                </div>
+<section class="block sec work reveal" id="projects">
+    <header class="sec-head"><span class="sec-num">06</span><h2>projects</h2><span class="sec-rule"></span></header>
+    <div class="cmd" data-cmd="ls projects">ls projects/</div>
+    <div class="out">
+        <details>
+            <summary><span class="co">programmatic-seo</span><span class="yrs">django</span><span class="role">ai content pipeline, 100+ daily users</span></summary>
+            <ul class="detail">
+                <li>ai-powered programmatic content generation pipeline driving steady organic traffic</li>
+                <li>next.js (ssr) + django for fast, seo-friendly pages with structured data</li>
+                <li>multilingual translation system for an international audience</li>
+            </ul>
+            <div class="detail stack"><a href="https://github.com/theriteshsharma" target="_blank" rel="noopener">github</a></div>
+        </details>
+        <details>
+            <summary><span class="co">policy-manager</span><span class="yrs">django</span><span class="role">fund &amp; insurance manager for bank staff</span></summary>
+            <ul class="detail">
+                <li>manages recurring/fixed deposits and health, motor &amp; oriental insurance policies</li>
+                <li>custom django admin, automated payment reminders, revenue calculations, queue-driven analytics</li>
+            </ul>
+            <div class="detail stack"><a href="https://github.com/theriteshsharma" target="_blank" rel="noopener">github</a></div>
+        </details>
+    </div>
+</section>
 
-                <!-- Project Card 2: Financial Policy Manager -->
-                <div class="project-card">
-                    <h3 class="project-title">Financial Policy Manager</h3>
-                    <p class="project-stack">
-                        <strong>Stack:</strong> Django, Django Admin, Message Queue, Analytics, PostgreSQL.
-                    </p>
-                    <p class="project-description">
-                        Digital fund management tool for bank policy managers handling Recurring & Fixed Deposits, Health, Motor & Oriental Insurances. Features Django Admin customization, automated payment reminders, revenue calculations, and analytics generation using message queues.
-                    </p>
-                    <div class="project-links">
-                        <a href="https://github.com/theriteshsharma" class="project-link">
-                            <i class="fab fa-github"></i> Source Code
-                        </a>
-                        <a href="#" class="project-link">
-                            <i class="fas fa-file-alt"></i> Documentation
-                        </a>
-                    </div>
-                </div>
+<section class="block sec reveal" id="stack">
+    <header class="sec-head"><span class="sec-num">07</span><h2>stack</h2><span class="sec-rule"></span></header>
+    <div class="cmd" data-cmd="cat stack.txt">cat stack.txt</div>
+    <dl class="kv out">
+        <dt>voice ai</dt><dd class="chips"><span>llms</span><span>slms</span><span>asr</span><span>tts</span><span>voice agents</span><span>prompt engineering</span><span>interaction analytics</span></dd>
+        <dt>backend</dt><dd class="chips"><span>python (django</span><span>drf</span><span>fastapi</span><span>flask)</span><span>node.js</span><span>java</span><span>rest</span><span>sse</span><span>webhooks</span></dd>
+        <dt>data</dt><dd class="chips"><span>postgresql</span><span>mariadb</span><span>mongodb</span><span>redis</span><span>celery</span><span>kafka</span></dd>
+        <dt>infra</dt><dd class="chips"><span>docker</span><span>kubernetes</span><span>aws</span><span>terraform</span><span>ci/cd</span><span>gitops</span></dd>
+        <dt>frontend</dt><dd class="chips"><span>react</span><span>next.js</span><span>typescript</span><span>pwa</span></dd>
+    </dl>
+</section>
 
-            </div>
-        </section>
+<section class="block sec reveal" id="contact">
+    <header class="sec-head"><span class="sec-num">08</span><h2>contact</h2><span class="sec-rule"></span></header>
+    <div class="cmd" data-cmd="ls links">ls links/</div>
+    <div class="links out">
+        <a href="https://github.com/theriteshsharma" target="_blank" rel="noopener">github</a>
+        <a href="https://linkedin.com/in/theriteshsharma" target="_blank" rel="noopener">linkedin</a>
+        <a href="mailto:rsharma3499@gmail.com">email</a>
+        <a href="/static/Ritesh_Sharma_Resume.pdf" download>resume.pdf</a>
+        <a href="/meet">meet</a>
+        <a href="https://www.behance.net/theriteshsharma" target="_blank" rel="noopener">behance</a>
+        <a href="https://dribbble.com/theriteshsharma" target="_blank" rel="noopener">dribbble</a>
+        <a href="/notes/">notes</a>
+    </div>
+</section>
 
-        <!-- 5. Contact Section -->
-        <section id="contact" class="section contact-section">
-            <h2 class="section-title">Contact Me</h2>
+<section class="block reveal" id="mail">
+    <div class="cmd" data-cmd="mail">mail ritesh</div>
+    <form action="https://formspree.io/f/xbjwlvqe" method="POST" class="mail out" data-attribution>
+        <label>from:<input type="text" name="name" placeholder="your name" required autocomplete="name"></label>
+        <label>reply-to:<input type="email" name="_replyto" placeholder="you@example.com" required autocomplete="email"></label>
+        <label class="area">body:<textarea name="msg" rows="4" placeholder="what are you working on?" required></textarea></label>
+        <button type="submit">send ↵</button>
+    </form>
+</section>
 
-            <div class="contact-grid">
-                <!-- Contact Info & Social -->
-                <div class="contact-info">
-                    <h3 class="contact-heading">Let's Build Something Great</h3>
-                    <p class="contact-description">I'm currently open to new opportunities and collaboration. Feel free to connect via email or any of my social channels.</p>
-
-                    <div class="contact-details">
-                        <div>
-                            <p class="detail-label">Email:</p>
-                            <h4 class="detail-value">rsharma3499@gmail.com</h4>
-                        </div>
-                        <div>
-                            <p class="detail-label">Phone:</p>
-                            <h4 class="detail-value">9521888950</h4>
-                        </div>
-                    </div>
-
-                    <!-- Social Icons -->
-                    <div class="social-links">
-                        <a href="https://linkedin.com/in/theriteshsharma" target="_blank" aria-label="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://github.com/theriteshsharma" target="_blank" aria-label="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://www.behance.net/theriteshsharma" target="_blank" aria-label="Behance">
-                            <i class="fab fa-behance-square"></i>
-                        </a>
-                        <a href="https://dribbble.com/theriteshsharma" target="_blank" aria-label="Dribbble">
-                            <i class="fab fa-dribbble-square"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Contact Form -->
-                <form action="https://formspree.io/f/xbjwlvqe" method="POST" class="contact-form">
-                    <input type="text" name="name" placeholder="Enter your Name" required>
-                    <input type="email" name="_replyto" placeholder="Enter Email" required>
-                    <textarea name="msg" placeholder="Enter Message" rows="5" required></textarea>
-                    <button type="submit" class="btn btn-primary">
-                        Send Message
-                    </button>
-                </form>
-            </div>
-        </section>
+<div class="cmd" style="margin:0"><span class="cursor"></span></div>
 
     </main>
 
-    
-    <footer class="footer">
-    <p class="copyright">2025 &copy; Ritesh Sharma. Built with <i class="fas fa-heart footer-icon"></i> and Plain HTML/CSS.</p>
-</footer>
-    <script>
-    document.querySelector('.menu-toggle').addEventListener('click', function() {
-        const nav = document.querySelector('.nav-links');
-        nav.classList.toggle('active');
-    });
-</script>
+    <footer class="foot">
+        <div class="sitemap">
+            <div><h4>writing</h4><ul>
+                <li><a href="/blogs/">blog</a></li><li><a href="/notes/">notes</a></li>
+                <li><a href="/blogs/feed.xml">rss feed</a></li>
+            </ul></div>
+            <div><h4>me</h4><ul>
+                <li><a href="/#about">about</a></li>
+                <li><a href="/#work">work</a></li>
+                <li><a href="/#projects">projects</a></li>
+                <li><a href="/static/Ritesh_Sharma_Resume.pdf" download>resume.pdf</a></li>
+            </ul></div>
+            <div><h4>elsewhere</h4><ul>
+                <li><a href="https://github.com/theriteshsharma" target="_blank" rel="noopener">github</a></li><li><a href="https://linkedin.com/in/theriteshsharma" target="_blank" rel="noopener">linkedin</a></li><li><a href="https://www.behance.net/theriteshsharma" target="_blank" rel="noopener">behance</a></li><li><a href="https://dribbble.com/theriteshsharma" target="_blank" rel="noopener">dribbble</a></li>
+            </ul></div>
+            <div><h4>contact</h4><ul>
+                <li><a href="mailto:rsharma3499@gmail.com">email</a></li>
+                <li><a href="/meet">meet</a></li>
+                <li><a href="/#contact">mail form</a></li>
+            </ul></div>
+        </div>
+        <div class="foot-bottom">
+            <span>-- ritesh sharma · <span id="year">2026</span></span>
+            <span>built with a hand-rolled python ssg</span>
+        </div>
+    </footer>
+</div>
+<script src="/static/js/site.js" defer></script>
+<script src="/static/js/shell.js" defer></script>
 </body>
 </html>

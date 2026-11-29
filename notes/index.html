@@ -1,43 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notes | Ritesh Sharma</title>
-    <meta name="description" content="Ritesh Sharma - Software Development Engineer II specializing in Python, Django, FastAPI, Node.js, and scalable backend systems. Expert in performance optimization and AI-driven solutions.">
+    <title>Notes · Ritesh Sharma</title>
+    <meta name="description" content="Short notes from Ritesh Sharma on life, quick technical thoughts and lessons from building Python backends and voice AI.">
     
-    
-    
-    <meta property="og:title" content="Notes | Ritesh Sharma">
-    <meta property="og:description" content="Ritesh Sharma - Software Development Engineer II specializing in Python, Django, FastAPI, Node.js, and scalable backend systems. Expert in performance optimization and AI-driven solutions.">
+    <meta name="author" content="Ritesh Sharma">
+    <meta name="theme-color" content="#0f0f0e">
+    <meta property="og:title" content="Notes · Ritesh Sharma">
+    <meta property="og:description" content="Short notes from Ritesh Sharma on life, quick technical thoughts and lessons from building Python backends and voice AI.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://riteshsharma.me">
-    <meta property="og:image" content="https://riteshsharma.me/static/og-image.jpg">
+    <meta property="og:url" content="https://riteshsharma.me/notes/">
+    <meta property="og:site_name" content="Ritesh Sharma">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://riteshsharma.me/static/og/default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Notes · Ritesh Sharma">
+    
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Notes | Ritesh Sharma">
-    <meta name="twitter:description" content="Ritesh Sharma - Software Development Engineer II specializing in Python, Django, FastAPI, Node.js, and scalable backend systems. Expert in performance optimization and AI-driven solutions.">
-    <meta name="twitter:image" content="https://riteshsharma.me/static/og-image.jpg">
-    <link rel="canonical" href="https://riteshsharma.me">
-    <link rel="icon" href="https://placehold.co/16x16/FF6767/ffffff?text=RS">
-    <link rel="stylesheet" href="/static/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <meta name="twitter:title" content="Notes · Ritesh Sharma">
+    <meta name="twitter:description" content="Short notes from Ritesh Sharma on life, quick technical thoughts and lessons from building Python backends and voice AI.">
+    <meta name="twitter:image" content="https://riteshsharma.me/static/og/default.png">
+    <link rel="canonical" href="https://riteshsharma.me/notes/">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+    
+    <link rel="alternate" type="application/rss+xml" title="Ritesh Sharma — Blogs" href="/blogs/feed.xml">
+    
     <script>
-      window.MathJax = {
-        tex: {
-          inlineMath: [['\\(', '\\)']],
-          displayMath: [['\\[', '\\]']]
-        }
-      };
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.classList.add("js");
+      })();
     </script>
+    
+    <script src="/static/js/track.js" data-provider="none"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/terminal.css">
+    
+
+
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ritesh Sharma",
-        "jobTitle": "Software Development Engineer II",
-        "description": "Backend Engineer specializing in Python, Django, FastAPI, and scalable system architecture",
+        "jobTitle": "Senior Forward Deployed Engineer",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Gnani.ai"
+        },
+        "description": "Forward Deployed Engineer building voice AI agents and automations; backend engineer specializing in Python, Django, FastAPI and scalable system architecture",
         "url": "https://riteshsharma.me",
         "sameAs": [
             "https://linkedin.com/in/theriteshsharma",
@@ -45,56 +66,43 @@
         ]
     }
     </script>
+    
 </head>
 <body>
-    <header class="navbar">
-    <div class="container nav-content">
-        <a href="/#hero" class="brand">Ritesh</a>
-        <nav class="nav-links" id="navLinks">
-            <a href="/index.html#about">About</a>
-            <a href="index.html#skills">Skills & Exp.</a>
-            <a href="index.html#projects">Projects</a>
+<a class="skip" href="#main">skip to content</a>
+<div class="page">
+    <header class="top">
+        <div class="path"><a href="/"><span class="tilde">~</span>/ritesh</a><span class="sep">/</span>notes</div>
+        <nav aria-label="Main">
+            <a href="/#about">about</a>
+            <a href="/#work">work</a>
+            <a href="/#projects">projects</a>
             
-            <a href="/blogs/">Blog</a>
+            <a href="/blogs/">blog</a>
             
-            <a href="/notes/">Notes</a>
+            <a href="/notes/" aria-current="page">notes</a>
             
-            <a href="index.html#contact">Contact</a>
-            <a href="https://meet.google.com/fuf-rxbj-dws" target="_blank" class="btn btn-nav">Meet Me</a>
-            <a href="/static/Ritesh_Sharma_Resume.pdf" download class="btn btn-nav">Resume</a>
+            <a href="/meet">meet</a>
+            <span class="nav-sep" aria-hidden="true">|</span>
+            <button class="theme-btn kbd-btn" type="button" data-open-shell aria-label="Open command shell (shortcut: / or Cmd+K)">⌘K</button>
+            <a href="/static/Ritesh_Sharma_Resume.pdf" download>resume.pdf</a>
+            <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light/dark theme"><span class="theme-icon-dark">[light]</span><span class="theme-icon-light">[dark]</span></button>
         </nav>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
-            ☰
-        </button>
-    </div>
-</header>
+    </header>
+
+    <main id="main">
     
-    
-<div class="container main-content">
-    <div class="notes-header">
-        <h1 class="section-title">Notes</h1>
-        <p class="notes-subtitle">Quick thoughts and technical snippets</p>
-    </div>
-    
-    <div class="notes-stream">
-        
-        
-            
-            
-                
-                <div class="notes-month-header">
-                    <h2 class="notes-month-title">December 2025</h2>
-                </div>
-            
-            
-            <article class="note-item">
-                <div class="note-header">
-                    <h3 class="note-title">Life Updates - December 2024</h3>
-                    <time class="note-date">December 01, 2025</time>
-                </div>
-                
-                <div class="note-content">
-                    <h2 id="work-projects">Work &amp; Projects</h2>
+<h1 class="title">notes</h1>
+<p class="subtitle">quick thoughts and technical snippets. <span class="faint">newest first.</span></p>
+<div class="cmd" data-cmd="ls notes">tail -f notes.log</div>
+
+<article class="note reveal" id="2025-12-01-life-updates-december-2024">
+    <header class="note-head">
+        <h2><a href="#2025-12-01-life-updates-december-2024">Life Updates - December 2024</a></h2>
+        <time datetime="2025-12-01">2025-12-01</time>
+    </header>
+    <div class="prose">
+        <h2 id="work-projects">Work &amp; Projects</h2>
 <p>Spent most of November deep in performance optimization work. The latency blog post was a pain to write - kept rewriting sections until I was happy with the explanations. There's something oddly satisfying about breaking down why a single network call takes as long as a million CPU operations.</p>
 <h2 id="side-projects">Side Projects</h2>
 <p>This static site generator turned out better than expected. Started as a weekend hack but the config-based approach for different content types actually works well. Blogs get their own pages with all the SEO stuff, notes just display inline like this, and I'm planning case studies to get their own treatment.</p>
@@ -105,35 +113,17 @@
 <h2 id="whats-next">What's Next</h2>
 <p>Honestly need to write more authentic content. The AI-generated technical posts are too polished and obvious. Real war stories from debugging production issues or optimizing slow queries hit different than generic "best practices" posts.</p>
 <p>Might start documenting actual problems I've solved at work (anonymized obviously). Those tend to be more interesting than theoretical examples.</p>
-                </div>
-                
-                
-                <div class="note-tags">
-                    
-                    <span class="note-tag">Personal</span>
-                    
-                    <span class="note-tag">Life</span>
-                    
-                </div>
-                
-            </article>
-        
-            
-            
-                
-                <div class="notes-month-header">
-                    <h2 class="notes-month-title">November 2025</h2>
-                </div>
-            
-            
-            <article class="note-item">
-                <div class="note-header">
-                    <h3 class="note-title">Random Dev Thoughts</h3>
-                    <time class="note-date">November 28, 2025</time>
-                </div>
-                
-                <div class="note-content">
-                    <h2 id="code-quality-vs-speed">Code Quality vs Speed</h2>
+    </div>
+    <div class="tags"><span>#personal</span><span>#life</span></div>
+</article>
+
+<article class="note reveal" id="2025-11-28-random-dev-thoughts">
+    <header class="note-head">
+        <h2><a href="#2025-11-28-random-dev-thoughts">Random Dev Thoughts</a></h2>
+        <time datetime="2025-11-28">2025-11-28</time>
+    </header>
+    <div class="prose">
+        <h2 id="code-quality-vs-speed">Code Quality vs Speed</h2>
 <p>The eternal engineering tradeoff. Sometimes you genuinely need to ship fast and technical debt is acceptable. Sometimes you need it right the first time because fixing it later will be expensive.</p>
 <p>The hard part isn't the tradeoff itself - it's accurately assessing which situation you're actually in. Most of the time we think we're in a rush when we're not, or we think we have time when we don't.</p>
 <h2 id="database-connections">Database Connections</h2>
@@ -148,31 +138,41 @@
 <li>Loading way more data than you actually need</li>
 </ul>
 <p>The fancy optimization comes later. Fix the obvious stuff first and you'll solve 80% of your problems.</p>
-                </div>
-                
-                
-                <div class="note-tags">
-                    
-                    <span class="note-tag">Development</span>
-                    
-                    <span class="note-tag">Thoughts</span>
-                    
-                </div>
-                
-            </article>
-        
     </div>
-</div>
+    <div class="tags"><span>#development</span><span>#thoughts</span></div>
+</article>
 
-    
-    <footer class="footer">
-    <p class="copyright">2025 &copy; Ritesh Sharma. Built with <i class="fas fa-heart footer-icon"></i> and Plain HTML/CSS.</p>
-</footer>
-    <script>
-    document.querySelector('.menu-toggle').addEventListener('click', function() {
-        const nav = document.querySelector('.nav-links');
-        nav.classList.toggle('active');
-    });
-</script>
+
+    </main>
+
+    <footer class="foot">
+        <div class="sitemap">
+            <div><h4>writing</h4><ul>
+                <li><a href="/blogs/">blog</a></li><li><a href="/notes/">notes</a></li>
+                <li><a href="/blogs/feed.xml">rss feed</a></li>
+            </ul></div>
+            <div><h4>me</h4><ul>
+                <li><a href="/#about">about</a></li>
+                <li><a href="/#work">work</a></li>
+                <li><a href="/#projects">projects</a></li>
+                <li><a href="/static/Ritesh_Sharma_Resume.pdf" download>resume.pdf</a></li>
+            </ul></div>
+            <div><h4>elsewhere</h4><ul>
+                <li><a href="https://github.com/theriteshsharma" target="_blank" rel="noopener">github</a></li><li><a href="https://linkedin.com/in/theriteshsharma" target="_blank" rel="noopener">linkedin</a></li><li><a href="https://www.behance.net/theriteshsharma" target="_blank" rel="noopener">behance</a></li><li><a href="https://dribbble.com/theriteshsharma" target="_blank" rel="noopener">dribbble</a></li>
+            </ul></div>
+            <div><h4>contact</h4><ul>
+                <li><a href="mailto:rsharma3499@gmail.com">email</a></li>
+                <li><a href="/meet">meet</a></li>
+                <li><a href="/#contact">mail form</a></li>
+            </ul></div>
+        </div>
+        <div class="foot-bottom">
+            <span>-- ritesh sharma · <span id="year">2026</span></span>
+            <span>built with a hand-rolled python ssg</span>
+        </div>
+    </footer>
+</div>
+<script src="/static/js/site.js" defer></script>
+<script src="/static/js/shell.js" defer></script>
 </body>
 </html>

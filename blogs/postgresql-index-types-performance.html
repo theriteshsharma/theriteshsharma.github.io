@@ -1,43 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PostgreSQL Index Types for Elite Performance - Complete Guide | Ritesh Sharma</title>
-    <meta name="description" content="Master PostgreSQL indexing with B-Tree, GIN, GiST, BRIN, and Hash indexes. Learn when to use each type for optimal database performance in high-traffic applications.">
+    <title>PostgreSQL Index Types: B-Tree, GIN, GiST, BRIN · Ritesh Sharma</title>
+    <meta name="description" content="When to use B-Tree, GIN, GiST, BRIN and Hash indexes in PostgreSQL, how each works, and which query operators each one speeds up.">
     
-    
-    
-    <meta property="og:title" content="PostgreSQL Index Types for Elite Performance - Complete Guide | Ritesh Sharma">
-    <meta property="og:description" content="Master PostgreSQL indexing with B-Tree, GIN, GiST, BRIN, and Hash indexes. Learn when to use each type for optimal database performance in high-traffic applications.">
+    <meta name="author" content="Ritesh Sharma">
+    <meta name="theme-color" content="#0f0f0e">
+    <meta property="og:title" content="PostgreSQL Index Types: B-Tree, GIN, GiST, BRIN · Ritesh Sharma">
+    <meta property="og:description" content="When to use B-Tree, GIN, GiST, BRIN and Hash indexes in PostgreSQL, how each works, and which query operators each one speeds up.">
     <meta property="og:type" content="article">
-    <meta property="og:url" content="https://riteshsharma.me">
-    <meta property="og:image" content="https://riteshsharma.me/static/og-image.jpg">
+    <meta property="og:url" content="https://riteshsharma.me/blogs/postgresql-index-types-performance">
+    <meta property="og:site_name" content="Ritesh Sharma">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://riteshsharma.me/static/og/blogs-postgresql-index-types-performance.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PostgreSQL Index Types: B-Tree, GIN, GiST, BRIN · Ritesh Sharma">
+    <meta property="article:published_time" content="2025-11-10">
+    <meta property="article:author" content="https://riteshsharma.me/">
+    <meta property="article:tag" content="Database">
+    
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PostgreSQL Index Types for Elite Performance - Complete Guide | Ritesh Sharma">
-    <meta name="twitter:description" content="Master PostgreSQL indexing with B-Tree, GIN, GiST, BRIN, and Hash indexes. Learn when to use each type for optimal database performance in high-traffic applications.">
-    <meta name="twitter:image" content="https://riteshsharma.me/static/og-image.jpg">
-    <link rel="canonical" href="https://riteshsharma.me/blogs/postgresql-index-types-performance.html">
-    <link rel="icon" href="https://placehold.co/16x16/FF6767/ffffff?text=RS">
-    <link rel="stylesheet" href="/static/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <meta name="twitter:title" content="PostgreSQL Index Types: B-Tree, GIN, GiST, BRIN · Ritesh Sharma">
+    <meta name="twitter:description" content="When to use B-Tree, GIN, GiST, BRIN and Hash indexes in PostgreSQL, how each works, and which query operators each one speeds up.">
+    <meta name="twitter:image" content="https://riteshsharma.me/static/og/blogs-postgresql-index-types-performance.png">
+    <link rel="canonical" href="https://riteshsharma.me/blogs/postgresql-index-types-performance">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+    
+    <link rel="alternate" type="application/rss+xml" title="Ritesh Sharma — Blogs" href="/blogs/feed.xml">
+    
     <script>
-      window.MathJax = {
-        tex: {
-          inlineMath: [['\\(', '\\)']],
-          displayMath: [['\\[', '\\]']]
-        }
-      };
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.classList.add("js");
+      })();
     </script>
+    
+    <script src="/static/js/track.js" data-provider="none"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/terminal.css">
+    
+
+
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ritesh Sharma",
-        "jobTitle": "Software Development Engineer II",
-        "description": "Backend Engineer specializing in Python, Django, FastAPI, and scalable system architecture",
+        "jobTitle": "Senior Forward Deployed Engineer",
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Gnani.ai"
+        },
+        "description": "Forward Deployed Engineer building voice AI agents and automations; backend engineer specializing in Python, Django, FastAPI and scalable system architecture",
         "url": "https://riteshsharma.me",
         "sameAs": [
             "https://linkedin.com/in/theriteshsharma",
@@ -45,218 +69,145 @@
         ]
     }
     </script>
+    
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Optimizing the Data Core - A Deep Dive into PostgreSQL Index Types for Elite Performance",
+        "description": "When to use B-Tree, GIN, GiST, BRIN and Hash indexes in PostgreSQL, how each works, and which query operators each one speeds up.",
+        "datePublished": "2025-11-10",
+        "dateModified": "2025-11-10",
+        "url": "https://riteshsharma.me/blogs/postgresql-index-types-performance",
+        "mainEntityOfPage": "https://riteshsharma.me/blogs/postgresql-index-types-performance",
+        "image": "https://riteshsharma.me/static/og/blogs-postgresql-index-types-performance.png",
+        "keywords": "Database",
+        "wordCount": 1152,
+        "author": {
+            "@type": "Person",
+            "name": "Ritesh Sharma",
+            "url": "https://riteshsharma.me/"
+        },
+        "publisher": {
+            "@type": "Person",
+            "name": "Ritesh Sharma",
+            "url": "https://riteshsharma.me/"
+        }
+    }
+    </script>
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://riteshsharma.me/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://riteshsharma.me/blogs/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Optimizing the Data Core - A Deep Dive into PostgreSQL Index Types for Elite Performance",
+                "item": "https://riteshsharma.me/blogs/postgresql-index-types-performance"
+            }
+        ]
+    }
+    </script>
+
 </head>
 <body>
-    <header class="navbar">
-    <div class="container nav-content">
-        <a href="/#hero" class="brand">Ritesh</a>
-        <nav class="nav-links" id="navLinks">
-            <a href="/index.html#about">About</a>
-            <a href="index.html#skills">Skills & Exp.</a>
-            <a href="index.html#projects">Projects</a>
+<a class="skip" href="#main">skip to content</a>
+<div class="page">
+    <header class="top">
+        <div class="path"><a href="/"><span class="tilde">~</span>/ritesh</a><span class="sep">/</span><a href="/blogs/">blogs</a><span class="sep">/</span>postgresql-index-types-performance</div>
+        <nav aria-label="Main">
+            <a href="/#about">about</a>
+            <a href="/#work">work</a>
+            <a href="/#projects">projects</a>
             
-            <a href="/blogs/">Blog</a>
+            <a href="/blogs/" aria-current="page">blog</a>
             
-            <a href="/notes/">Notes</a>
+            <a href="/notes/">notes</a>
             
-            <a href="index.html#contact">Contact</a>
-            <a href="https://meet.google.com/fuf-rxbj-dws" target="_blank" class="btn btn-nav">Meet Me</a>
-            <a href="/static/Ritesh_Sharma_Resume.pdf" download class="btn btn-nav">Resume</a>
+            <a href="/meet">meet</a>
+            <span class="nav-sep" aria-hidden="true">|</span>
+            <button class="theme-btn kbd-btn" type="button" data-open-shell aria-label="Open command shell (shortcut: / or Cmd+K)">⌘K</button>
+            <a href="/static/Ritesh_Sharma_Resume.pdf" download>resume.pdf</a>
+            <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light/dark theme"><span class="theme-icon-dark">[light]</span><span class="theme-icon-light">[dark]</span></button>
         </nav>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
-            ☰
-        </button>
-    </div>
-</header>
+    </header>
+
+    <main id="main">
     
+<article>
+    <header class="post-head">
+        <h1>Optimizing the Data Core - A Deep Dive into PostgreSQL Index Types for Elite Performance</h1>
+        <div class="post-meta">
+            <time datetime="2025-11-10">2025-11-10</time>
+            <span>6 min read</span>
+            <a href="/blogs/tags/database.html">#database</a>
+        </div>
+        <p class="post-desc">A comprehensive guide to PostgreSQL's index types, their mechanics, and strategic deployment for high-performance database applications in healthcare and finance.</p>
+    </header>
+
     
-<style>
-.blog-container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem 1rem;
-    line-height: 1.8;
-    font-size: 1.125rem;
-    color: var(--black);
-}
-.blog-header {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-.blog-header h1 {
-    font-size: 2.5rem;
-    font-weight: 800;
-    line-height: 1.2;
-    color: var(--black);
-    margin-bottom: 0.75rem;
-}
-.blog-meta {
-    color: var(--gray-text);
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-.blog-meta span {
-    margin-right: 1rem;
-}
-.blog-content h2 {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--black);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.5rem;
-}
-.blog-content p {
-    margin-bottom: 1.5rem;
-    color: var(--gray-text);
-}
-.blog-content ul {
-    list-style: disc;
-    padding-left: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-.blog-content pre {
-    background-color: #0f172a;
-    color: #e2e8f0;
-    padding: 1.5rem;
-    border-radius: 0.75rem;
-    overflow-x: auto;
-    font-family: 'Fira Code', 'Monaco', 'Cascadia Code', monospace;
-    font-size: 0.875rem;
-    line-height: 1.6;
-    margin: 2rem 0;
-    border: 1px solid #334155;
-    position: relative;
-}
-.blog-content pre code {
-    background: none;
-    color: inherit;
-    padding: 0;
-    border: none;
-    font-size: inherit;
-}
-.blog-content code {
-    background-color: #1e293b;
-    color: #e2e8f0;
-    padding: 0.2rem 0.4rem;
-    border-radius: 0.4rem;
-    font-size: 0.875rem;
-    font-family: 'Fira Code', 'Monaco', 'Cascadia Code', monospace;
-}
-.blog-content a {
-    color: var(--highlight);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease;
-}
-.blog-content a:hover {
-    border-bottom-color: var(--highlight);
-}
-.blog-image-placeholder {
-    width: 100%;
-    height: 300px;
-    background-color: #f3f4f6;
-    border: 1px solid var(--border-color);
-    border-radius: 0.75rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--gray-text);
-    font-weight: 600;
-    margin-bottom: 2rem;
-}
-.math-display {
-    text-align: center;
-    margin: 1.5rem 0;
-    padding: 1rem;
-    background-color: #f8f9fa;
-    border-radius: 0.5rem;
-}
-.math-inline {
-    display: inline;
-}
-.blog-content table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5rem 0;
-}
-.blog-content th, .blog-content td {
-    padding: 0.75rem;
-    border: 1px solid var(--border-color);
-    text-align: left;
-}
-.blog-content th {
-    background-color: var(--card-bg);
-    font-weight: 600;
-}
-@media (max-width: 768px) {
-    .blog-content table, .blog-content thead, .blog-content tbody, .blog-content th, .blog-content td, .blog-content tr {
-        display: block;
-    }
-    .blog-content thead tr {
-        position: absolute;
-        top: -9999px;
-        left: -9999px;
-    }
-    .blog-content tr {
-        border: 1px solid var(--border-color);
-        margin-bottom: 1rem;
-        padding: 0.5rem;
-    }
-    .blog-content td {
-        border: none;
-        position: relative;
-        padding-left: 50%;
-        padding-top: 0.5rem;
-        padding-bottom: 0.5rem;
-    }
-    .blog-content td:before {
-        content: attr(data-label);
-        position: absolute;
-        left: 6px;
-        width: 45%;
-        padding-right: 10px;
-        white-space: nowrap;
-        font-weight: 600;
-        color: var(--black);
-    }
-}
-</style>
+    <aside class="tldr">
+        <div class="label">// tl;dr</div>
+        <p>PostgreSQL offers 5 main index types: B-Tree (default, best for equality/range queries), GIN (arrays/JSONB/full-text), GiST (geospatial/ranges), BRIN (massive time-series tables), and Hash (equality only). Choose based on data type and query patterns for optimal performance.</p>
+    </aside>
+    
 
-<main class="container main-content">
-    <div class="blog-container">
-        
-<div class="blog-header">
-    <a href="/blogs/" style="font-size: 0.9rem; color: var(--highlight); display: inline-block; margin-bottom: 1rem;">
-        <i class="fas fa-arrow-left"></i> Back to Blogs List
-    </a>
-    <h1>Optimizing the Data Core - A Deep Dive into PostgreSQL Index Types for Elite Performance</h1>
-    <div class="blog-meta">
-        <span>By Ritesh Sharma</span>
-        <span>|</span>
-        <span>November 10, 2025</span>
-        <span>|</span>
-        <span>6 min read</span>
-    </div>
-</div>
+    
+    <details class="toc">
+        <summary>contents (15)</summary>
+        <ol>
+            
+            <li class="lvl-2"><a href="#the-foundation-b-tree-index-the-default-workhorse">The Foundation: B-Tree Index (The Default Workhorse)</a></li>
+            
+            <li class="lvl-3"><a href="#key-characteristics">Key Characteristics:</a></li>
+            
+            <li class="lvl-3"><a href="#primary-use-cases">Primary Use Cases:</a></li>
+            
+            <li class="lvl-3"><a href="#example">Example:</a></li>
+            
+            <li class="lvl-2"><a href="#specialized-indexes-for-complex-data-and-operations">Specialized Indexes for Complex Data and Operations</a></li>
+            
+            <li class="lvl-3"><a href="#a-gin-index-generalized-inverted-index">A. GIN Index (Generalized Inverted Index)</a></li>
+            
+            <li class="lvl-3"><a href="#primary-use-cases_1">Primary Use Cases:</a></li>
+            
+            <li class="lvl-3"><a href="#b-gist-and-sp-gist-indexes-generalized-search-trees">B. GiST and SP-GiST Indexes (Generalized Search Trees)</a></li>
+            
+            <li class="lvl-2"><a href="#specialized-indexes-for-unique-scenarios">Specialized Indexes for Unique Scenarios</a></li>
+            
+            <li class="lvl-3"><a href="#a-brin-index-block-range-index">A. BRIN Index (Block Range INdex)</a></li>
+            
+            <li class="lvl-3"><a href="#primary-use-cases_2">Primary Use Cases:</a></li>
+            
+            <li class="lvl-3"><a href="#logic">Logic:</a></li>
+            
+            <li class="lvl-3"><a href="#b-hash-index">B. Hash Index</a></li>
+            
+            <li class="lvl-3"><a href="#primary-use-cases_3">Primary Use Cases:</a></li>
+            
+            <li class="lvl-2"><a href="#advanced-optimization-techniques">Advanced Optimization Techniques</a></li>
+            
+        </ol>
+    </details>
+    
 
+    
 
-<div style="width: 100%; height: 300px; background: url('/static/images/placeholder.png') center/cover; display: flex; align-items: center; justify-content: center; border-radius: 0.75rem; margin-bottom: 2rem; padding: 4rem;">
-    <span style="color: var(--highlight); font-weight: 700; font-size: 1.125rem; text-align: center;">Optimizing the Data Core - A Deep Dive into PostgreSQL Index Types for Elite Performance</span>
-</div>
-
-
-
-<div class="tldr-section" style="background: var(--card-bg); border-left: 4px solid var(--highlight); padding: 1.5rem; margin: 2rem 0; border-radius: 0.5rem;">
-    <h3 style="margin: 0 0 1rem 0; color: var(--highlight); font-size: 1.1rem;">📝 TL;DR</h3>
-    <p style="margin: 0; line-height: 1.6;">PostgreSQL offers 5 main index types: B-Tree (default, best for equality/range queries), GIN (arrays/JSONB/full-text), GiST (geospatial/ranges), BRIN (massive time-series tables), and Hash (equality only). Choose based on data type and query patterns for optimal performance.</p>
-</div>
-
-
-<div class="blog-content">
-    <h1 id="optimizing-the-data-core-a-deep-dive-into-postgresql-index-types-for-elite-performance">Optimizing the Data Core: A Deep Dive into PostgreSQL Index Types for Elite Performance</h1>
-<p>In the world of high-traffic data applications, especially those managing sensitive and complex datasets common in the healthcare and finance industries, database performance is paramount. A slow query can mean a missed transaction, a delayed patient record, or a poor user experience. The key to mitigating these bottlenecks lies in a precise understanding and strategic deployment of <strong>PostgreSQL Index Types</strong>.</p>
+    <div class="prose">
+        <p>In the world of high-traffic data applications, especially those managing sensitive and complex datasets common in the healthcare and finance industries, database performance is paramount. A slow query can mean a missed transaction, a delayed patient record, or a poor user experience. The key to mitigating these bottlenecks lies in a precise understanding and strategic deployment of <strong>PostgreSQL Index Types</strong>.</p>
 <p>An index is not a one-size-fits-all solution; it's a specialized data structure, much like the meticulously organized reference system in a medical library. PostgreSQL offers a robust suite of index types, each designed with a unique underlying algorithm to optimize for specific data types and query patterns. Choosing the correct index is the difference between a sub-millisecond query response and a costly, full-table scan.</p>
 <p>This guide provides an authoritative breakdown of PostgreSQL's primary index families, explaining their mechanics, ideal use cases, and the query operators they are designed to accelerate.</p>
 <h2 id="the-foundation-b-tree-index-the-default-workhorse">The Foundation: B-Tree Index (The Default Workhorse)</h2>
@@ -377,30 +328,74 @@
 <h2 id="advanced-optimization-techniques">Advanced Optimization Techniques</h2>
 <p>Elite database performance relies on layering these core index types with strategic enhancements:</p>
 <ol>
-<li><strong>Partial Indexes:</strong> A partial index uses a <code>WHERE</code> clause to only index a <em>subset</em> of rows. This significantly <strong>reduces the index size</strong> and maintenance cost, making it faster.</li>
-<li>
-<p><em>Use Case Example:</em> Indexing <code>status</code> only for rows where <code>is_active = TRUE</code>.</p>
+<li><strong>Partial Indexes:</strong> A partial index uses a <code>WHERE</code> clause to only index a <em>subset</em> of rows. This significantly <strong>reduces the index size</strong> and maintenance cost, making it faster.<ul>
+<li><em>Use Case Example:</em> Indexing <code>status</code> only for rows where <code>is_active = TRUE</code>.</li>
+</ul>
 </li>
-<li>
-<p><strong>Expression Indexes:</strong> An index created on the <em>result</em> of a function or expression, rather than just the raw column.</p>
-</li>
+<li><strong>Expression Indexes:</strong> An index created on the <em>result</em> of a function or expression, rather than just the raw column.<ul>
 <li><em>Use Case Example:</em> <code>CREATE INDEX ON users (LOWER(email))</code> to speed up case-insensitive email lookups without having to call <code>LOWER()</code> in every query.</li>
+</ul>
+</li>
 </ol>
 <p>Understanding this indexing palette allows architects to tailor the data retrieval strategy to the specific application workload, ensuring that every query in a production environment is executed with maximum efficiency.</p>
-</div>
-
     </div>
-</main>
+
+    <aside class="author">
+        <span class="mono-avatar">RS</span>
+        <div>
+            <span class="hl">ritesh sharma</span>
+            <p>sr. forward deployed engineer at gnani.ai. i build voice agents and automations, and write about backend performance, databases and the cost of a millisecond.</p>
+            <div class="links">
+                <a href="https://github.com/theriteshsharma" target="_blank" rel="noopener">github</a><a href="https://linkedin.com/in/theriteshsharma" target="_blank" rel="noopener">linkedin</a>
+                <a href="/meet">meet</a>
+                <a href="/blogs/feed.xml">rss</a>
+            </div>
+        </div>
+    </aside>
 
     
-    <footer class="footer">
-    <p class="copyright">2025 &copy; Ritesh Sharma. Built with <i class="fas fa-heart footer-icon"></i> and Plain HTML/CSS.</p>
-</footer>
-    <script>
-    document.querySelector('.menu-toggle').addEventListener('click', function() {
-        const nav = document.querySelector('.nav-links');
-        nav.classList.toggle('active');
-    });
-</script>
+    <nav class="pager" aria-label="More posts">
+        
+        <a class="next" href="/blogs/strategic-indexing-varchar-fields"><small>newer →</small>Optimizing the Data Core - Strategic Indexing of Variable-Length Character Fields</a>
+    </nav>
+    
+
+    <footer class="post-foot">
+        <a href="/blogs/">← cd ..</a>
+        <span class="dim">thoughts? <a href="mailto:rsharma3499@gmail.com?subject=Optimizing%20the%20Data%20Core%20-%20A%20Deep%20Dive%20into%20PostgreSQL%20Index%20Types%20for%20Elite%20Performance">mail me</a></span>
+    </footer>
+</article>
+
+    </main>
+
+    <footer class="foot">
+        <div class="sitemap">
+            <div><h4>writing</h4><ul>
+                <li><a href="/blogs/">blog</a></li><li><a href="/notes/">notes</a></li>
+                <li><a href="/blogs/feed.xml">rss feed</a></li>
+            </ul></div>
+            <div><h4>me</h4><ul>
+                <li><a href="/#about">about</a></li>
+                <li><a href="/#work">work</a></li>
+                <li><a href="/#projects">projects</a></li>
+                <li><a href="/static/Ritesh_Sharma_Resume.pdf" download>resume.pdf</a></li>
+            </ul></div>
+            <div><h4>elsewhere</h4><ul>
+                <li><a href="https://github.com/theriteshsharma" target="_blank" rel="noopener">github</a></li><li><a href="https://linkedin.com/in/theriteshsharma" target="_blank" rel="noopener">linkedin</a></li><li><a href="https://www.behance.net/theriteshsharma" target="_blank" rel="noopener">behance</a></li><li><a href="https://dribbble.com/theriteshsharma" target="_blank" rel="noopener">dribbble</a></li>
+            </ul></div>
+            <div><h4>contact</h4><ul>
+                <li><a href="mailto:rsharma3499@gmail.com">email</a></li>
+                <li><a href="/meet">meet</a></li>
+                <li><a href="/#contact">mail form</a></li>
+            </ul></div>
+        </div>
+        <div class="foot-bottom">
+            <span>-- ritesh sharma · <span id="year">2026</span></span>
+            <span>built with a hand-rolled python ssg</span>
+        </div>
+    </footer>
+</div>
+<script src="/static/js/site.js" defer></script>
+<script src="/static/js/shell.js" defer></script>
 </body>
 </html>
